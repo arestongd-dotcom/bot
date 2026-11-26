@@ -146,6 +146,7 @@ def invoice_rows(payment: Payment) -> list[list[Btn]]:
         )
     else:
         rows.append([("Оплата недоступна", "pay:disabled")])
+    rows.append([("В меню", "screen:main")])
     return rows
 
 
@@ -181,17 +182,10 @@ async def show_online_payment(
         method=method,
         url=escape(payment.pay_url, quote=True),
     )
-    if settings.rollypay_enabled:
-        rows: list[list[Btn]] = [
-            [
-                (label, f"pay:online:{payment.id}:{code}")
-                for label, code in ONLINE_METHODS[:2]
-            ],
-            [
-                (label, f"pay:online:{payment.id}:{code}")
-                for label, code in ONLINE_METHODS[2:]
-            ],
+    rows: list[list[Btn]] = [
+        [
+            ("Назад", f"pay:methods:{payment.id}"),
+            ("В меню", "screen:main"),
         ]
-    else:
-        rows = [[("В меню", "screen:main")]]
+    ]
     await show(event, caption, rows, photo_for("pay"))

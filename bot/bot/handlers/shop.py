@@ -141,6 +141,7 @@ async def cb_plan(callback: CallbackQuery, session: AsyncSession) -> None:
         )
     else:
         rows.append([("Оплата недоступна", "pay:disabled")])
+    rows.append([("В меню", "screen:main")])
     await show(callback, caption, rows, photo_for("pay"))
 
 

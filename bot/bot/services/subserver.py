@@ -125,7 +125,7 @@ def build_app(bot: Bot | None = None) -> web.Application:
 
 
 async def start_subserver(bot: Bot | None = None) -> web.AppRunner | None:
-    port = int(os.getenv("PORT", settings.sub_server_port))
+    port = int(os.getenv("PORT") or settings.sub_server_port)
     if not port:
         return None
     runner = web.AppRunner(build_app(bot))
