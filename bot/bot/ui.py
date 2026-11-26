@@ -49,6 +49,10 @@ PHOTOS: dict[str, list[str]] = {
         str(SCREEN_DIR / "pay.jpg"),
         str(SCREEN_DIR / "pay.png"),
     ],
+    "pay_sbp": [str(BASE_DIR / "assets" / "sbp.png")],
+    "pay_crypto": [str(BASE_DIR / "assets" / "crypto.png")],
+    "pay_cryptobot": [str(BASE_DIR / "assets" / "cryptobot.png")],
+    "pay_xrocket": [str(BASE_DIR / "assets" / "xrocket.png")],
     "paid": [str(SCREEN_DIR / "oplataconfrim.png")],
     "promo": [str(SCREEN_DIR / "promo.png"), str(SCREEN_DIR / "promo.jpg")],
     "docs": [

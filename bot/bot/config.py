@@ -22,8 +22,8 @@ class Settings(BaseSettings):
     shop_name: str = "Melloky VPN"
     support_url: str = "https://t.me/fuckmelloky"
     telegram_proxy_url: str = (
-        "https://t.me/proxy?server=us17.h1cloud.net&port=25077&secret="
-        "ee93a58482204f2bdc8408dcdf6e00c6ca3233356162326d2e757331372e6831636c6179642e73686f70"
+        "https://t.me/proxy?server=de28.h1cloud.biz&port=25161&secret="
+        "eef5d3dd52519bea018b070f0d48af28093831373731376d2e646532382e6831636c6179642e73686f70"
     )
 
     referral_percent: int = 15

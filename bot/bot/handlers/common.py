@@ -15,6 +15,13 @@ from bot.services.subscriptions import refresh_subscription
 from bot.ui import Btn, photo_for, show
 from bot.utils.fmt import fmt_dt, fmt_used_gb
 
+PAY_PHOTOS = {
+    "sbp": "pay_sbp",
+    "crypto": "pay_crypto",
+    "cryptobot": "pay_cryptobot",
+    "xrocket": "pay_xrocket",
+}
+
 
 async def ensure_user(session: AsyncSession, tg_user: TgUser) -> User:
     user, _ = await repo.get_or_create_user(
@@ -175,17 +182,23 @@ async def show_online_payment(
     if not payment.pay_url:
         await show_invoice(event, payment, methods_only=True)
         return
-    method = METHOD_LABELS.get(payment.payment_method or "", "на выбор")
+    method_code = payment.payment_method or ""
+    method = METHOD_LABELS.get(method_code, "на выбор")
     caption = texts.ONLINE_PAY.format(
         number=payment.id,
         amount=f"{Decimal(payment.amount):.0f}",
         method=method,
-        url=escape(payment.pay_url, quote=True),
     )
     rows: list[list[Btn]] = [
+        [("Перейти к оплате", f"url:{payment.pay_url}")],
         [
             ("Назад", f"pay:methods:{payment.id}"),
             ("В меню", "screen:main"),
-        ]
+        ],
     ]
-    await show(event, caption, rows, photo_for("pay"))
+    await show(
+        event,
+        caption,
+        rows,
+        photo_for(PAY_PHOTOS.get(method_code, "")) or photo_for("pay"),
+    )
